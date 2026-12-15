@@ -10,7 +10,6 @@ import {
   Platform,
 } from 'react-native';
 import { Feather } from '@expo/vector-icons';
-import { registerRootComponent } from 'expo';
 import { THEME } from './src/constants/theme';
 import { useSchedule } from './src/hooks/useSchedule';
 import { Header } from './src/components/Header';
@@ -180,5 +179,3 @@ const styles = StyleSheet.create({
     flex: 1,
   },
 });
-
-registerRootComponent(App);

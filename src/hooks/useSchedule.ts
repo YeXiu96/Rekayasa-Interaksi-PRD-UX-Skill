@@ -99,7 +99,7 @@ export const useSchedule = () => {
 
     try {
       channel = client
-        .channel('portal-realtime-channel')
+        .channel(`portal-realtime-${Date.now()}`)
         .on(
           'postgres_changes',
           { event: '*', schema: 'public', table: 'portal_schedule' },
