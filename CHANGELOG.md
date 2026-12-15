@@ -7,6 +7,18 @@ Metrik evaluasi: kelengkapan fitur, kesesuaian UX, konsistensi desain, hasil pen
 
 ---
 
+## v1.1.0 — 2026-12-16 (Redesain Visual UMM Maroon, Logo Resmi, Tabel 4 Kolom, & Perbaikan Build Web)
+
+### Diubah & Ditambahkan
+- **Branding UMM Maroon (`#8B1D2C`):** pembaruan `src/constants/theme.ts` dengan warna identitas UMM Maroon pada aksen header, tab aktif, tombol konfirmasi, dan aksen *Toast*.
+- **Logo Resmi UMM:** menambahkan `assets/logo-umm.jpg` pada `Header.tsx` beserta profil mahasiswa (*Suryo Wisodono Prayogo · Informatika Smt 7 · Realtime*) dan tombol notifikasi dengan ikon Feather (`@expo/vector-icons`).
+- **3-Card KPI Summary Strip & Tabel 4 Kolom Responsif:** `ScheduleScreen.tsx` dan `ScheduleCard.tsx` menampilkan ringkasan (*Total Mata Kuliah*, *Jadwal Aman*, *Status Bentrok*), tabel 4 kolom modern pada desktop (`≥ 720px`) dengan strip grup merah `BENTROK JADWAL`, serta kartu bertumpuk pada mobile (`< 720px`).
+- **Skenario Langsung Bentrok (Tanpa Tombol Simulasi):** menghapus `DemoBanner` dari bagian atas layar; kondisi awal langsung menampilkan skenario jadwal baru digeser sistem & bentrok (dengan penanda data simulasi dan tautan reset skenario di footer).
+- **Dokumentasi & Nama File Worksheet 13:** menyesuaikan nama file menjadi `ACCEPTANCE-CRITERIA.md`, `DESIGN-SYSTEM.md`, `INTERACTION-SPEC.md`, menambahkan `PERBANDINGAN.md`, serta memperbarui tautan ke repo `Rekayasa-Interaksi-PRD-UX-Skill`.
+- **Perbaikan Deployment Vercel:** menyelaraskan `expo-font@~13.0.4` (kompatibel Expo 52), menghapus duplikasi `registerRootComponent`, dan menambahkan script `npm run dev`.
+
+---
+
 ## v1.0.0 — 2026-11-24 (Implementasi React Native, Supabase Realtime, & Validasi AC-001 s.d. AC-028)
 
 ### Ditambahkan & Diimplementasikan
