@@ -29,7 +29,7 @@
 
 ### 3. Konsistensi Desain
 - **PRD Only:** Menggunakan tabel HTML utilitarian sederhana (`Arial`, border `1px solid #999`, tombol standar browser) tanpa *Design System* maupun ringkasan visual.
-- **PRD + UX Skill:** Mengikuti `DESIGN-SYSTEM.md` secara ketat melalui `src/constants/theme.ts`: layout terpusat (`maxWidth: 960px`), header modern dengan avatar & indikator `Realtime`, 3-card *Summary Overview Strip*, warna semantik konsisten (Primary `#2563EB`, Danger `#DC2626` / `#FEE2E2`, Warning `#D97706`, Success `#16A34A`), status ganda (warna + ikon + teks), kontras WCAG ≥ 4,5:1, dan target sentuh minimal 44 px.
+- **PRD + UX Skill:** Mengikuti `DESIGN-SYSTEM.md` secara ketat melalui `src/constants/theme.ts`: identitas **UMM Maroon (`#8B1D2C`)** dengan logo resmi UMM, layout terpusat (`maxWidth: 1080px`), header modern dengan profil mahasiswa & indikator `Realtime`, 3-card *KPI Summary Strip*, tabel 4 kolom responsif (otomatis menjadi kartu pada mobile `<720px`), ikon vektor Feather (`@expo/vector-icons`), warna semantik konsisten (Danger `#DC2626` / `#FEF2F2`, Warning `#B45309`, Success `#15803D`), status ganda (warna + ikon + teks), dan kontras WCAG ≥ 4,5:1.
 
 ### 4. Keberhasilan Pengujian (Acceptance Criteria)
 - **PRD Only:** Hanya memiliki 7 poin Acceptance Criteria umum di PRD dan di `CHANGELOG.md` awal berstatus *Not Tested*.

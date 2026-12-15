@@ -78,6 +78,7 @@ Aplikasi dibangun menggunakan **React Native (TypeScript)** berbasis Expo dengan
 ```
 .
 ├── App.tsx                      # Root component & Tab Navigation
+├── assets/logo-umm.jpg          # Logo resmi Universitas Muhammadiyah Malang
 ├── app.json                     # Konfigurasi manifest Expo
 ├── package.json                 # Dependensi React Native, Expo, Supabase
 ├── tsconfig.json                # TypeScript strict configuration

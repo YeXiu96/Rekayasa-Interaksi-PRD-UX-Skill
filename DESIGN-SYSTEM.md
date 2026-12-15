@@ -36,7 +36,8 @@ Karakteristik desain:
 
 | **Token** | **Hex** | **Usage** |
 | --- | --- | --- |
-| Primary | #2563EB | Tombol utama, link, active navigation |
+| Brand Primary (UMM Maroon) | #8B1D2C | Identitas portal UMM, header accent, active tab, tombol konfirmasi utama |
+| Primary (Accent Blue) | #2563EB | KPI highlight, link, informasi aktif |
 | Primary Hover | #1D4ED8 | Hover button |
 | Primary Light | #EFF6FF | Highlight dan selected background |
 | Primary Dark | #1E40AF | Active emphasis |
@@ -245,7 +246,7 @@ Specifications:
 
 # **7. Iconography**
 
-Use Lucide Icons.
+Use Feather Icons (`@expo/vector-icons`, set ikon garis setara Lucide Icons).
 
 Rules:
 
@@ -280,6 +281,7 @@ Example:
 ```json
 {
   "color": {
+    "maroon": "#8B1D2C",
     "primary": "#2563EB",
     "background": "#F8FAFC",
     "surface": "#FFFFFF",
