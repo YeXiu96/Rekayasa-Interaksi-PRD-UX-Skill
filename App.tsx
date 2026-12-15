@@ -9,6 +9,7 @@ import {
   StatusBar,
   Platform,
 } from 'react-native';
+import { Feather } from '@expo/vector-icons';
 import { registerRootComponent } from 'expo';
 import { THEME } from './src/constants/theme';
 import { useSchedule } from './src/hooks/useSchedule';
@@ -37,13 +38,14 @@ export default function App() {
   if (isLoading) {
     return (
       <View style={styles.loadingContainer}>
-        <ActivityIndicator size="large" color={THEME.colors.primary} />
+        <ActivityIndicator size="large" color={THEME.colors.maroon} />
         <Text style={styles.loadingText}>Memuat portal jadwal akademik...</Text>
       </View>
     );
   }
 
   const unreadCount = pendingNotifications.length;
+  const totalLogsCount = state.logs.length;
 
   return (
     <SafeAreaView style={styles.safeArea}>
@@ -59,40 +61,47 @@ export default function App() {
       />
 
       {/* Tab Navigasi Utama */}
-      <View style={styles.tabContainer}>
-        <TouchableOpacity
-          style={[styles.tabButton, activeTab === 'jadwal' && styles.tabButtonActive]}
-          onPress={() => setActiveTab('jadwal')}
-          activeOpacity={0.7}
-        >
-          <Text
-            style={[styles.tabButtonText, activeTab === 'jadwal' && styles.tabButtonTextActive]}
+      <View style={styles.tabBarWrapper}>
+        <View style={styles.tabContainer}>
+          <TouchableOpacity
+            style={[styles.tabButton, activeTab === 'jadwal' && styles.tabButtonActive]}
+            onPress={() => setActiveTab('jadwal')}
+            activeOpacity={0.75}
+            accessibilityRole="tab"
           >
-            📅 Jadwal Kuliah
-          </Text>
-        </TouchableOpacity>
+            <Feather
+              name="calendar"
+              size={14}
+              color={activeTab === 'jadwal' ? '#FFFFFF' : THEME.colors.textSecondary}
+            />
+            <Text
+              style={[styles.tabButtonText, activeTab === 'jadwal' && styles.tabButtonTextActive]}
+            >
+              Jadwal Kuliah
+            </Text>
+          </TouchableOpacity>
 
-        <TouchableOpacity
-          style={[styles.tabButton, activeTab === 'riwayat' && styles.tabButtonActive]}
-          onPress={() => setActiveTab('riwayat')}
-          activeOpacity={0.7}
-        >
-          <View style={styles.tabRow}>
+          <TouchableOpacity
+            style={[styles.tabButton, activeTab === 'riwayat' && styles.tabButtonActive]}
+            onPress={() => setActiveTab('riwayat')}
+            activeOpacity={0.75}
+            accessibilityRole="tab"
+          >
+            <Feather
+              name="clock"
+              size={14}
+              color={activeTab === 'riwayat' ? '#FFFFFF' : THEME.colors.textSecondary}
+            />
             <Text
               style={[
                 styles.tabButtonText,
                 activeTab === 'riwayat' && styles.tabButtonTextActive,
               ]}
             >
-              📋 Riwayat Perubahan
+              Riwayat Perubahan{totalLogsCount > 0 ? ` (${totalLogsCount})` : ''}
             </Text>
-            {unreadCount > 0 && (
-              <View style={styles.unreadBadge}>
-                <Text style={styles.unreadBadgeText}>{unreadCount}</Text>
-              </View>
-            )}
-          </View>
-        </TouchableOpacity>
+          </TouchableOpacity>
+        </View>
       </View>
 
       {/* Tampilan Layar Sesuai Tab Aktif */}
@@ -133,31 +142,31 @@ const styles = StyleSheet.create({
     fontSize: 14,
     color: THEME.colors.textSecondary,
   },
-  tabContainer: {
-    flexDirection: 'row',
-    paddingHorizontal: THEME.spacing.lg,
-    paddingVertical: THEME.spacing.sm,
+  tabBarWrapper: {
     backgroundColor: THEME.colors.card,
     borderBottomWidth: 1,
     borderBottomColor: THEME.colors.border,
+  },
+  tabContainer: {
+    width: '100%',
+    maxWidth: 1080,
+    alignSelf: 'center',
+    flexDirection: 'row',
+    paddingHorizontal: THEME.spacing.lg,
+    paddingVertical: 10,
     gap: 8,
   },
   tabButton: {
-    paddingVertical: 8,
-    paddingHorizontal: 16,
-    borderRadius: THEME.borderRadius.md,
-    backgroundColor: THEME.colors.background,
-    borderWidth: 1,
-    borderColor: THEME.colors.border,
-  },
-  tabButtonActive: {
-    backgroundColor: THEME.colors.primaryLight,
-    borderColor: THEME.colors.primary,
-  },
-  tabRow: {
     flexDirection: 'row',
     alignItems: 'center',
-    gap: 6,
+    gap: 7,
+    paddingVertical: 8,
+    paddingHorizontal: 14,
+    borderRadius: THEME.borderRadius.md,
+    backgroundColor: 'transparent',
+  },
+  tabButtonActive: {
+    backgroundColor: THEME.colors.maroon,
   },
   tabButtonText: {
     fontSize: 13,
@@ -165,23 +174,11 @@ const styles = StyleSheet.create({
     color: THEME.colors.textSecondary,
   },
   tabButtonTextActive: {
-    color: THEME.colors.primary,
-  },
-  unreadBadge: {
-    backgroundColor: THEME.colors.danger,
-    borderRadius: THEME.borderRadius.full,
-    paddingHorizontal: 6,
-    paddingVertical: 1,
-  },
-  unreadBadgeText: {
     color: '#FFFFFF',
-    fontSize: 10,
-    fontWeight: '700',
   },
   screenContainer: {
     flex: 1,
   },
 });
 
-// Daftarkan root component untuk Expo / React Native
 registerRootComponent(App);

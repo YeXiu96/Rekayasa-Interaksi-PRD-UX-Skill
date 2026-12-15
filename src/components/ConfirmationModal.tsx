@@ -114,7 +114,7 @@ const styles = StyleSheet.create({
   },
   bold: {
     fontWeight: '700',
-    color: THEME.colors.primary,
+    color: THEME.colors.maroon,
   },
   actionRow: {
     flexDirection: 'row',
@@ -141,7 +141,7 @@ const styles = StyleSheet.create({
     paddingHorizontal: 20,
     paddingVertical: 10,
     borderRadius: THEME.borderRadius.md,
-    backgroundColor: THEME.colors.primary,
+    backgroundColor: THEME.colors.maroon,
     minHeight: 44,
     justifyContent: 'center',
     alignItems: 'center',

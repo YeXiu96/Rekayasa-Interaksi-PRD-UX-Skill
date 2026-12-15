@@ -36,7 +36,7 @@ const styles = StyleSheet.create({
     borderWidth: 1,
     borderColor: THEME.colors.border,
     borderLeftWidth: 4,
-    borderLeftColor: THEME.colors.primary,
+    borderLeftColor: THEME.colors.maroon,
     padding: 12,
     borderRadius: THEME.borderRadius.md,
     shadowColor: '#000',

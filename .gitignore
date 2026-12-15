@@ -1,6 +1,7 @@
 node_modules/
 .expo/
 .vscode/
+.env
 dist/
 web-build/
 *.log

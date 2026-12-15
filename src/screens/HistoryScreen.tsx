@@ -47,6 +47,9 @@ export const HistoryScreen: React.FC<HistoryScreenProps> = ({ logs }) => {
 
 const styles = StyleSheet.create({
   listContent: {
+    width: '100%',
+    maxWidth: 1080,
+    alignSelf: 'center',
     padding: THEME.spacing.lg,
     paddingBottom: 32,
   },

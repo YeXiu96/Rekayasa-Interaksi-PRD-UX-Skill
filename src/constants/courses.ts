@@ -53,9 +53,16 @@ export const COURSES: Record<number, Course> = {
   },
 };
 
+// Kondisi awal langsung mencerminkan jadwal Pemrograman Web yang baru digeser sistem (bentrok dengan Basis Data)
 export const INITIAL_SESSIONS: Record<number, ClassSession> = {
   1: COURSES[1].sessions[0],
-  2: COURSES[2].sessions[0],
+  2: {
+    classCode: 'A',
+    day: 'Rabu',
+    startTime: '08:40',
+    endTime: '10:20',
+    room: 'GKB 2 R.101',
+  },
   3: COURSES[3].sessions[0],
   4: COURSES[4].sessions[0],
   5: COURSES[5].sessions[0],

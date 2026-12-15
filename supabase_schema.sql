@@ -41,13 +41,17 @@ CREATE POLICY "Akses publik tulis portal_schedule" ON portal_schedule FOR ALL US
 CREATE POLICY "Akses publik baca portal_logs" ON portal_logs FOR SELECT USING (true);
 CREATE POLICY "Akses publik tulis portal_logs" ON portal_logs FOR ALL USING (true) WITH CHECK (true);
 
--- 5. Masukkan Data Jadwal Awal Mahasiswa (Suryo Wisodono Prayogo)
+-- 5. Masukkan Data Jadwal Awal Mahasiswa (Langsung dalam kondisi baru digeser sistem & bentrok)
 INSERT INTO portal_schedule (course_id, course_name, lecturer, class_code, day, start_time, end_time, room) VALUES
 (1, 'Basis Data', 'Dr. Andi Pratama', 'A', 'Rabu', '08:40', '10:20', 'GKB 1 R.201'),
-(2, 'Pemrograman Web', 'Budi Santoso, M.Kom.', 'A', 'Senin', '08:40', '10:20', 'GKB 2 R.101'),
+(2, 'Pemrograman Web', 'Budi Santoso, M.Kom.', 'A', 'Rabu', '08:40', '10:20', 'GKB 2 R.101'),
 (3, 'Rekayasa Perangkat Lunak', 'Siti Rahma, M.T.', 'A', 'Selasa', '08:40', '10:20', 'GKB 3 R.301'),
 (4, 'Interaksi Manusia dan Komputer', 'Dr. Hendra Wijaya', 'A', 'Kamis', '13:00', '14:40', 'GKB 1 R.204'),
 (5, 'Jaringan Komputer', 'Rina Kusuma, M.Kom.', 'A', 'Jumat', '10:30', '12:10', 'GKB 2 R.201');
+
+INSERT INTO portal_logs (id, txt, is_system, is_scenario, is_read, at) VALUES
+('init-sys-1', 'Jadwal Pemrograman Web dipindahkan oleh sistem dari Senin 08.40–10.20 ke Rabu 08.40–10.20.', true, true, false, 1732400000000),
+('init-sys-2', 'Bentrok terdeteksi: Pemrograman Web dengan Basis Data.', true, false, false, 1732400001000);
 
 -- 6. Daftarkan tabel ke Supabase Realtime Publication (Wajib untuk WebSocket!)
 ALTER PUBLICATION supabase_realtime ADD TABLE portal_schedule;

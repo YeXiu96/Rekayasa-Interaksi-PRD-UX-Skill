@@ -3,7 +3,7 @@
 **Penyusun:** Raditya Zeliq Amanta ([@YeXiu96](https://github.com/YeXiu96)) | **Versi:** 1.0 | **Sumber:** Worksheet 1–8 (UX Design Hands-on Workbook)
 
 > 🌐 **Live Production Deployment (Vercel):** [https://portalakademik.vercel.app/](https://portalakademik.vercel.app/)  
-> 📦 **Repositori GitHub:** [https://github.com/YeXiu96/PRD-SKILL_RI](https://github.com/YeXiu96/PRD-SKILL_RI)  
+> 📦 **Repositori GitHub:** [https://github.com/YeXiu96/Rekayasa-Interaksi-PRD-UX-Skill](https://github.com/YeXiu96/Rekayasa-Interaksi-PRD-UX-Skill)  
 > 📱 **Teknologi:** React Native (TypeScript) + Expo + Supabase Realtime WebSocket
 
 ---
@@ -58,7 +58,7 @@ Sebagai mahasiswa aktif pengguna Portal Akademik UMM, saya ingin:
 - **Out of scope:** integrasi SIAKAD produksi sungguhan (memakai arsitektur BaaS cloud Supabase independen), login/SSO kampus resmi, persetujuan dosen.
 
 ## 10. Asumsi
-Mahasiswa sudah login; data jadwal dan kelas paralel tersedia; pergeseran jadwal dapat disimulasikan dari cloud database Supabase secara real-time atau via tombol demo di aplikasi.
+Mahasiswa sudah login; data jadwal dan kelas paralel tersedia; kondisi awal langsung menampilkan skenario jadwal yang baru digeser sistem (bentrok) dan tetap mendukung pembaruan *real-time* dari cloud database Supabase.
 
 ## 11. Acceptance Criteria PRD
 1. Perubahan jadwal menghasilkan notifikasi dan entri riwayat.
@@ -89,7 +89,7 @@ Aplikasi dibangun menggunakan **React Native (TypeScript)** berbasis Expo dengan
 │   ├── utils/                   # Logika kalkulasi irisan jam bentrok & format waktu
 │   ├── services/                # Supabase Realtime client & local storage fallback
 │   ├── hooks/                   # useSchedule: reaktif state, realtime listener, simulasi
-│   ├── components/              # Header, DemoBanner, ConflictAlert, ScheduleCard, Modal, Toast
+│   ├── components/              # Header, ConflictAlert, ScheduleCard, ConfirmationModal, Toast
 │   └── screens/                 # ScheduleScreen (Jadwal) & HistoryScreen (Riwayat)
 ```
 
@@ -103,7 +103,7 @@ Aplikasi telah di-deploy dan dapat dicoba secara online tanpa instalasi apa pun 
 
 ### 1. Menjalankan Lokal di Web Browser:
 ```bash
-npx expo start --web
+npm run dev
 ```
 
 ### 2. Di Smartphone (Expo Go Android/iOS):
@@ -119,3 +119,15 @@ UPDATE portal_schedule
 SET day = 'Rabu', start_time = '08:40', end_time = '10:20', room = 'GKB 2 R.101', updated_at = now()
 WHERE course_id = 2;
 ```
+
+---
+
+## 14. Dokumentasi UX Lengkap & Perbandingan Eksperimen
+Seluruh dokumen spesifikasi terstruktur tersedia di repositori ini:
+- [UX-SPEC.md](./UX-SPEC.md) — Persona, User Journey, Moment of Truth, IA, dan spesifikasi halaman.
+- [DESIGN-SYSTEM.md](./DESIGN-SYSTEM.md) — Token warna, tipografi, spasi, komponen, dan aksesibilitas.
+- [INTERACTION-SPEC.md](./INTERACTION-SPEC.md) — Perilaku realtime, validasi, dan error handling.
+- [ACCEPTANCE-CRITERIA.md](./ACCEPTANCE-CRITERIA.md) — 28 kriteria penerimaan terukur (AC-001 s.d. AC-028).
+- [AGENTS.md](./AGENTS.md) — Panduan teknis AI Coding Agent.
+- [CHANGELOG.md](./CHANGELOG.md) — Riwayat versi dan hasil validasi.
+- [PERBANDINGAN.md](./PERBANDINGAN.md) — **Perbandingan lengkap PRD Only vs PRD + UX Skill** (berdasarkan 6 parameter evaluasi).

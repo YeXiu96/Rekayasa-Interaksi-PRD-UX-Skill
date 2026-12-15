@@ -1,7 +1,7 @@
 # Change Log — PRD + UX Skill (Portal Akademik UMM: Jadwal & Bentrok)
 
 Eksperimen: **PRD Only + UX Skill (UX Documentation Suite)**.  
-Repositori GitHub: [https://github.com/YeXiu96/PRD-SKILL_RI](https://github.com/YeXiu96/PRD-SKILL_RI)  
+Repositori GitHub: [https://github.com/YeXiu96/Rekayasa-Interaksi-PRD-UX-Skill](https://github.com/YeXiu96/Rekayasa-Interaksi-PRD-UX-Skill)  
 Live Deployment (Vercel): [https://portalakademik.vercel.app/](https://portalakademik.vercel.app/)  
 Metrik evaluasi: kelengkapan fitur, kesesuaian UX, konsistensi desain, hasil pengujian, jumlah revisi, waktu pengerjaan.
 
@@ -13,12 +13,12 @@ Metrik evaluasi: kelengkapan fitur, kesesuaian UX, konsistensi desain, hasil pen
 - **Aplikasi Mobile & Web React Native (TypeScript)** berbasis Expo dengan arsitektur modular (*Separation of Concerns* & *Clean Architecture*):
   - `App.tsx`: Root Component, Tab Navigasi, dan status bar responsif.
   - `src/types/schedule.ts`: model data kontrak kuat (*strongly typed*) untuk `Course`, `ClassSession`, `LogEntry`, `ConflictMap`.
-  - `src/constants/`: master katalog mata kuliah, sesi paralel (`courses.ts`), dan token warna design system (`theme.ts`) dengan kontras teks WCAG ≥ 4,5:1 sesuai `DESIGN-SYS.md`.
+  - `src/constants/`: master katalog mata kuliah, sesi paralel (`courses.ts`), dan token warna design system (`theme.ts`) dengan kontras teks WCAG ≥ 4,5:1 sesuai `DESIGN-SYSTEM.md`.
   - `src/utils/scheduleLogic.ts`: logika murni deteksi irisan bentrok (FR-03, AC-008, AC-009) dan format waktu seragam (FR-01, AC-002).
   - `src/services/storage.ts`: persistensi data lokal terabstraksi (`AsyncStorage` dengan fallback web storage) (FR-07, AC-022).
   - `src/hooks/useSchedule.ts`: *state management* reaktif untuk simulasi BAA, pindah sesi kelas, dan notifikasi (FR-02, FR-04, FR-05).
-  - `src/components/`: `Header`, `DemoBanner`, `ConflictAlert`, `ScheduleCard`, `ConfirmationModal`, `Toast`.
-  - `src/screens/`: `ScheduleScreen` (layar jadwal) dan `HistoryScreen` (layar riwayat).
+  - `src/components/`: `Header` (avatar + status Realtime), `ConflictAlert`, `ScheduleCard`, `ConfirmationModal`, `Toast`.
+  - `src/screens/`: `ScheduleScreen` (dengan 3-card Summary Overview Strip & footer penanda data contoh) dan `HistoryScreen`.
 - **Backend Cloud & Realtime WebSocket (Supabase):**
   - Skema database PostgreSQL di `supabase_schema.sql` (`portal_schedule` dan `portal_logs`).
   - Integrasi **Supabase Realtime (WebSocket)** pada `src/services/supabase.ts` dan `src/hooks/useSchedule.ts`.
@@ -38,7 +38,7 @@ Metrik evaluasi: kelengkapan fitur, kesesuaian UX, konsistensi desain, hasil pen
 
 ---
 
-### Hasil Validasi Kriteria Penerimaan (ACCEPTANCE.md — AC-001 s.d. AC-028)
+### Hasil Validasi Kriteria Penerimaan (ACCEPTANCE-CRITERIA.md — AC-001 s.d. AC-028)
 
 | ID | Kriteria Penerimaan | Prioritas | Status | Bukti / Catatan Pengujian |
 |---|---|---|---|---|
@@ -65,20 +65,20 @@ Metrik evaluasi: kelengkapan fitur, kesesuaian UX, konsistensi desain, hasil pen
 | **AC-021** | Pernyataan presensi pada banner & modal | Must Have | **Pass** | Teks kepastian presensi tercantum jelas di banner peringatan dan dialog konfirmasi |
 | **AC-022** | Persistensi data setelah muat ulang | Must Have | **Pass** | Data tersimpan di `AsyncStorage` / Supabase Cloud dan pulih saat reload |
 | **AC-023** | Status tidak hanya mengandalkan warna | Must Have | **Pass** | Menggunakan teks eksplisit `✓ Aman` dan `⚠ BENTROK` dengan ikon pendukung |
-| **AC-024** | Kesesuaian design tokens (warna, font, spasi) | Must Have | **Pass** | Implementasi `src/constants/theme.ts` sesuai spesifikasi `DESIGN-SYS.md` |
+| **AC-024** | Kesesuaian design tokens (warna, font, spasi) | Must Have | **Pass** | Implementasi `src/constants/theme.ts` sesuai spesifikasi `DESIGN-SYSTEM.md` |
 | **AC-025** | Kontras teks ≥ 4,5:1 dan aksesibilitas keyboard | Must Have | **Pass** | Kontras warna memenuhi rasio WCAG dan elemen interaktif memiliki accessibility roles |
 | **AC-026** | Tata letak responsif desktop, tablet, dan smartphone | Must Have | **Pass** | Tampilan mobile menjadi kartu bertumpuk dengan target sentuh tombol min 44px |
 | **AC-027** | Keadaan kosong dan error tertangani | Must Have | **Pass** | Empty state riwayat dan pesan feedback sesuai microcopy UX |
-| **AC-028** | Data contoh/simulasi diberi penanda jelas | Must Have | **Pass** | Banner kuning menegaskan status "Mode demo / simulasi", bukan data resmi SIAKAD |
+| **AC-028** | Data contoh/simulasi diberi penanda jelas | Must Have | **Pass** | Footer halaman utama menegaskan "Data contoh/simulasi untuk pengujian akademik (bukan data resmi SIAKAD UMM)" |
 
 ---
 
 ## v0.2.0 — 2026-11-23
 ### Ditambahkan
 - `UX-SPEC.md`: spesifikasi UX (persona Suryo, journey, Moment of Truth, sitemap, spesifikasi halaman, user flow, responsive).
-- `DESIGN-SYS.md`: design system (token warna, tipografi, layout, komponen, aksesibilitas).
-- `INTERACTION.md`: spesifikasi interaksi (perubahan jadwal, deteksi bentrok, alur pindah sesi, feedback).
-- `ACCEPTANCE.md`: 28 kriteria penerimaan (AC-001 s.d. AC-028).
+- `DESIGN-SYSTEM.md`: design system (token warna, tipografi, layout, komponen, aksesibilitas).
+- `INTERACTION-SPEC.md`: spesifikasi interaksi (perubahan jadwal, deteksi bentrok, alur pindah sesi, feedback).
+- `ACCEPTANCE-CRITERIA.md`: 28 kriteria penerimaan (AC-001 s.d. AC-028).
 
 ## v0.1.0 — 2026-11-23
 ### Ditambahkan

@@ -1,5 +1,6 @@
 import React from 'react';
 import { View, Text, StyleSheet, TouchableOpacity } from 'react-native';
+import { Feather } from '@expo/vector-icons';
 import { THEME } from '../constants/theme';
 import { LogEntry, ConflictMap } from '../types/schedule';
 import { COURSES } from '../constants/courses';
@@ -21,43 +22,50 @@ export const ConflictAlert: React.FC<ConflictAlertProps> = ({
 
   if (!hasConflicts && !hasUnread) return null;
 
-  const conflictCourseNames = conflictCourseIds.map((id) => COURSES[id]?.name).join(', ');
+  const conflictCourseNames = conflictCourseIds.map((id) => COURSES[id]?.name).join(' & ');
 
   return (
     <View style={styles.container} accessibilityRole="alert">
-      <Text style={styles.title}>
-        ⚠ {hasUnread ? 'Jadwal kuliahmu berubah' : 'Ada jadwal yang bentrok'}
-      </Text>
-
-      {hasUnread && (
-        <View style={styles.notificationList}>
-          {pendingNotifications.map((notif) => (
-            <Text key={notif.id} style={styles.bulletItem}>
-              • {notif.txt}
-            </Text>
-          ))}
+      <View style={styles.contentColumn}>
+        <View style={styles.titleRow}>
+          <Feather name="alert-triangle" size={16} color={THEME.colors.warningAccent} />
+          <Text style={styles.title}>
+            {hasUnread ? 'Peringatan Perubahan Jadwal' : 'Terdeteksi Konflik Jadwal'}
+          </Text>
         </View>
-      )}
 
-      {hasConflicts && (
-        <Text style={styles.conflictDescription}>
-          Bentrok terdeteksi pada: <Text style={styles.bold}>{conflictCourseNames}</Text>. Pilih sesi
-          pengganti pada baris bertanda <Text style={styles.dangerText}>BENTROK</Text>. Jika kamu
-          pindah lewat portal, presensi dicatat pada sesi yang kamu pilih.
-          <Text style={styles.subtext}> (asumsi, konfirmasi BAA)</Text>
-        </Text>
-      )}
+        {hasUnread && (
+          <View style={styles.notificationList}>
+            {pendingNotifications.map((notif) => (
+              <Text key={notif.id} style={styles.bulletItem}>
+                • {notif.txt}
+              </Text>
+            ))}
+          </View>
+        )}
+
+        {hasConflicts && (
+          <Text style={styles.conflictDescription}>
+            Silakan pilih kelas pengganti untuk <Text style={styles.bold}>{conflictCourseNames}</Text> pada
+            tabel di bawah. Jika kamu pindah lewat portal, presensi dicatat pada sesi yang kamu pilih{' '}
+            <Text style={styles.subtext}>(asumsi, konfirmasi BAA)</Text>.
+          </Text>
+        )}
+      </View>
 
       {hasUnread && (
-        <TouchableOpacity
-          style={styles.ackButton}
-          onPress={onAcknowledge}
-          activeOpacity={0.8}
-          accessibilityRole="button"
-          accessibilityLabel="Saya sudah membaca pemberitahuan perubahan jadwal"
-        >
-          <Text style={styles.ackButtonText}>Saya sudah membaca</Text>
-        </TouchableOpacity>
+        <View style={styles.actionColumn}>
+          <TouchableOpacity
+            style={styles.ackButton}
+            onPress={onAcknowledge}
+            activeOpacity={0.8}
+            accessibilityRole="button"
+            accessibilityLabel="Saya sudah membaca pemberitahuan perubahan jadwal"
+          >
+            <Feather name="check" size={14} color="#FFFFFF" />
+            <Text style={styles.ackButtonText}>Saya Sudah Membaca</Text>
+          </TouchableOpacity>
+        </View>
       )}
     </View>
   );
@@ -67,62 +75,70 @@ const styles = StyleSheet.create({
   container: {
     backgroundColor: THEME.colors.warningLight,
     borderWidth: 1,
-    borderColor: THEME.colors.warning,
+    borderColor: THEME.colors.warningBorder,
     borderRadius: THEME.borderRadius.lg,
     padding: THEME.spacing.lg,
     marginHorizontal: THEME.spacing.lg,
-    marginTop: THEME.spacing.sm,
-    marginBottom: THEME.spacing.md,
+    marginBottom: THEME.spacing.lg,
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    alignItems: 'center',
+    flexWrap: 'wrap',
+    gap: 16,
   },
-  title: {
-    fontSize: 15,
-    fontWeight: '700',
-    color: THEME.colors.textPrimary,
+  contentColumn: {
+    flex: 1,
+    minWidth: 250,
+  },
+  titleRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 8,
     marginBottom: 6,
   },
+  title: {
+    fontSize: 14,
+    fontWeight: '700',
+    color: THEME.colors.warning,
+  },
   notificationList: {
-    marginVertical: 4,
+    marginBottom: 6,
   },
   bulletItem: {
     fontSize: 13,
-    color: THEME.colors.textPrimary,
-    lineHeight: 18,
-    marginVertical: 2,
+    color: '#451A03',
+    lineHeight: 20,
   },
   conflictDescription: {
-    fontSize: 13,
-    color: THEME.colors.textPrimary,
-    lineHeight: 18,
-    marginTop: 6,
+    fontSize: 12.5,
+    color: '#78350F',
+    lineHeight: 19,
   },
   bold: {
     fontWeight: '700',
-  },
-  dangerText: {
-    color: THEME.colors.danger,
-    fontWeight: '700',
+    color: '#451A03',
   },
   subtext: {
-    fontSize: 11,
+    fontSize: 11.5,
     color: THEME.colors.textSecondary,
     fontStyle: 'italic',
   },
+  actionColumn: {
+    justifyContent: 'center',
+  },
   ackButton: {
-    marginTop: 10,
-    alignSelf: 'flex-start',
-    backgroundColor: '#FFFFFF',
-    borderWidth: 1,
-    borderColor: THEME.colors.border,
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 6,
+    backgroundColor: THEME.colors.maroon,
     paddingHorizontal: 16,
     paddingVertical: 10,
     borderRadius: THEME.borderRadius.md,
-    minHeight: 44,
-    justifyContent: 'center',
-    alignItems: 'center',
+    minHeight: 40,
   },
   ackButtonText: {
     fontSize: 13,
     fontWeight: '600',
-    color: THEME.colors.textPrimary,
+    color: '#FFFFFF',
   },
 });

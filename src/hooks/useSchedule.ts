@@ -5,10 +5,29 @@ import { detectConflicts, formatSlot, isOverlapping } from '../utils/scheduleLog
 import { storageService } from '../services/storage';
 import { getSupabase, supabaseService } from '../services/supabase';
 
-const getInitialState = (): ScheduleState => ({
-  currentSessions: { ...INITIAL_SESSIONS },
-  logs: [],
-});
+const getInitialState = (): ScheduleState => {
+  const now = Date.now();
+  return {
+    currentSessions: { ...INITIAL_SESSIONS },
+    logs: [
+      {
+        id: 'init-sys-1',
+        at: now - 60000,
+        txt: 'Jadwal Pemrograman Web dipindahkan oleh sistem dari Senin 08.40–10.20 ke Rabu 08.40–10.20.',
+        isSystem: true,
+        isScenario: true,
+        isRead: false,
+      },
+      {
+        id: 'init-sys-2',
+        at: now - 59000,
+        txt: 'Bentrok terdeteksi: Pemrograman Web dengan Basis Data.',
+        isSystem: true,
+        isRead: false,
+      },
+    ],
+  };
+};
 
 export const useSchedule = () => {
   // Render instan dengan initial state agar tidak ada blank screen
